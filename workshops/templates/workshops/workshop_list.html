@@ -1,0 +1,99 @@
+
+{% extends 'workshops/base.html' %}
+
+{% block title %}Workshops | Campus Connect{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<div class="hero">
+    <h1>Discover. Learn. Connect.</h1>
+
+    <p>
+        Explore exciting campus workshops, connect with expert speakers
+        and discover opportunities to develop your skills.
+    </p>
+
+    <br>
+
+    <a href="{% url 'workshop_create' %}" class="btn">
+        + Explore & Add Workshops
+    </a>
+</div>
+
+<!-- Workshop Section -->
+<h2 class="section-heading">Upcoming Workshops</h2>
+
+<p>Discover what's happening on campus and never miss an opportunity to learn.</p>
+
+<br>
+
+{% for workshop in workshops %}
+
+<div class="card">
+
+    <h2>🎓 {{ workshop.title }}</h2>
+
+    <p>🎤 <strong>Speaker:</strong> {{ workshop.speaker_name }}</p>
+
+    <p>📅 <strong>Date:</strong>
+        {{ workshop.session_date|date:"d M Y, h:i A" }}
+    </p>
+
+    <p>📍 <strong>Venue:</strong> {{ workshop.venue }}</p>
+
+    <p>👥 <strong>Available Seats:</strong> {{ workshop.seat_limit }}</p>
+
+    <p>{{ workshop.description }}</p>
+
+    {% if user == workshop.created_by %}
+
+        <hr style="border:0; border-top:1px solid #eee; margin:20px 0;">
+
+        <a href="{% url 'workshop_update' workshop.id %}" class="btn">
+            ✏️ Edit Workshop
+        </a>
+
+        <a href="{% url 'workshop_delete' workshop.id %}" class="btn">
+            🗑️ Delete Workshop
+        </a>
+
+    {% endif %}
+
+</div>
+
+{% empty %}
+
+<div class="card">
+    <h3>No workshops available yet.</h3>
+    <p>Be the first to add a workshop and inspire others!</p>
+</div>
+
+{% endfor %}
+
+<!-- Pagination -->
+{% if workshops.has_other_pages %}
+
+<div style="text-align:center; margin:35px;">
+
+    {% if workshops.has_previous %}
+        <a href="?page={{ workshops.previous_page_number }}" class="btn">
+            ← Previous
+        </a>
+    {% endif %}
+
+    <span style="margin:15px; font-weight:600;">
+        Page {{ workshops.number }} of {{ workshops.paginator.num_pages }}
+    </span>
+
+    {% if workshops.has_next %}
+        <a href="?page={{ workshops.next_page_number }}" class="btn">
+            Next →
+        </a>
+    {% endif %}
+
+</div>
+
+{% endif %}
+
+{% endblock %}

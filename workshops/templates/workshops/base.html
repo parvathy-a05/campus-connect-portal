@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Campus Connect{% endblock %}</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* LIGHT MODE */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F8F5EC;
+            color: #263D37;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background: #123C36;
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav strong {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: #E69B65;
+        }
+
+        nav button {
+            background: #E69B65;
+            color: #123C36;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        /* THEME BUTTON */
+        .theme-toggle {
+            background: #E69B65;
+            color: #123C36;
+            border: none;
+            padding: 11px 15px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 17px;
+            margin-left: 12px;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.08);
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            width: 86%;
+            max-width: 1200px;
+            margin: 40px auto;
+            min-height: 65vh;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(120deg, #123C36, #34766A);
+            color: white;
+            padding: 65px 50px;
+            border-radius: 25px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "✦";
+            position: absolute;
+            right: 65px;
+            top: 15px;
+            font-size: 150px;
+            color: rgba(255,255,255,0.12);
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 18px;
+            max-width: 650px;
+        }
+
+        .hero p {
+            color: #E1EEE7;
+            line-height: 1.8;
+            max-width: 600px;
+        }
+
+        /* HEADINGS */
+        .section-heading {
+            margin: 30px 0 18px;
+            font-size: 28px;
+            color: #123C36;
+        }
+
+        /* CARDS */
+        .card {
+            background: #FFFFFF;
+            padding: 30px;
+            border-radius: 18px;
+            margin: 22px 0;
+            border: 1px solid #E4E9DF;
+            border-left: 5px solid #E69B65;
+            box-shadow: 0 8px 25px rgba(18,60,54,0.07);
+            transition: 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 30px rgba(18,60,54,0.13);
+        }
+
+        .card h2 {
+            color: #123C36;
+            margin-bottom: 18px;
+            font-size: 23px;
+        }
+
+        .card p {
+            margin: 12px 0;
+            line-height: 1.7;
+            color: #63756D;
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-block;
+            background: #123C36;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 25px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 6px 5px 6px 0;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #E69B65;
+            color: #123C36;
+            transform: translateY(-2px);
+        }
+
+        /* FORM FIELDS */
+        input, textarea, select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #D6E0D8;
+            border-radius: 10px;
+            margin: 9px 0 17px;
+            font-family: inherit;
+            background: #FCFDFB;
+            color: #263D37;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #34766A;
+            box-shadow: 0 0 0 3px rgba(52,118,106,0.12);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #123C36;
+            color: #E1EEE7;
+            text-align: center;
+            padding: 28px;
+            margin-top: 65px;
+        }
+
+        /* DARK MODE */
+        body.dark-mode {
+            background: #111C1A;
+            color: #E8F0EC;
+        }
+
+        body.dark-mode nav {
+            background: #091512;
+        }
+
+        body.dark-mode .hero {
+            background: linear-gradient(120deg, #102D27, #245B4E);
+        }
+
+        body.dark-mode .hero p {
+            color: #D0E2D9;
+        }
+
+        body.dark-mode .section-heading {
+            color: #B6DCCB;
+        }
+
+        body.dark-mode .card {
+            background: #1D2B27;
+            border-color: #34483F;
+            border-left-color: #E69B65;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        body.dark-mode .card h2 {
+            color: #B6DCCB;
+        }
+
+        body.dark-mode .card p {
+            color: #C0CEC7;
+        }
+
+        body.dark-mode input,
+        body.dark-mode textarea,
+        body.dark-mode select {
+            background: #263832;
+            color: white;
+            border-color: #52665C;
+        }
+
+        body.dark-mode input::placeholder,
+        body.dark-mode textarea::placeholder {
+            color: #B0BDB5;
+        }
+
+        body.dark-mode footer {
+            background: #091512;
+        }
+
+        body.dark-mode .container {
+            color: #E8F0EC;
+        }
+
+        body.dark-mode label {
+            color: #D0E2D9;
+        }
+
+        body.dark-mode .card span {
+            color: #E8F0EC;
+        }
+
+        /* MOBILE RESPONSIVE */
+        @media(max-width: 700px) {
+            nav {
+                flex-direction: column;
+            }
+
+            nav a {
+                margin: 7px;
+            }
+
+            .container {
+                width: 92%;
+            }
+
+            .hero {
+                padding: 40px 25px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .hero::after {
+                right: 15px;
+                font-size: 90px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <strong>✦ Campus Connect</strong>
+
+    <div>
+        <a href="{% url 'workshop_list' %}">Home</a>
+
+        <a href="{% url 'workshop_create' %}">Add Workshop</a>
+
+        {% if user.is_authenticated %}
+
+            <a href="{% url 'profile' %}">My Profile</a>
+
+            <form method="POST" action="{% url 'logout' %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+
+        {% else %}
+
+            <a href="{% url 'signup' %}">Signup</a>
+            <a href="{% url 'login' %}">Login</a>
+
+        {% endif %}
+
+        <!-- DARK MODE TOGGLE -->
+        <button type="button" id="themeToggle" class="theme-toggle">
+            🌙
+        </button>
+
+    </div>
+</nav>
+
+<div class="container">
+
+    {% block content %}
+    {% endblock %}
+
+</div>
+
+<footer>
+    © 2026 Campus Connect | Learn • Connect • Grow
+</footer>
+
+<!-- DARK MODE JAVASCRIPT -->
+<script>
+
+    const themeToggle = document.getElementById("themeToggle");
+    const body = document.body;
+
+    // Get saved theme
+    const savedTheme = localStorage.getItem("campusTheme");
+
+    // Apply saved theme
+    if (savedTheme === "dark") {
+        body.classList.add("dark-mode");
+        themeToggle.textContent = "☀️";
+    }
+
+    // Change theme when button is clicked
+    themeToggle.addEventListener("click", function() {
+
+        body.classList.toggle("dark-mode");
+
+        if (body.classList.contains("dark-mode")) {
+
+            localStorage.setItem("campusTheme", "dark");
+            themeToggle.textContent = "☀️";
+
+        } else {
+
+            localStorage.setItem("campusTheme", "light");
+            themeToggle.textContent = "🌙";
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

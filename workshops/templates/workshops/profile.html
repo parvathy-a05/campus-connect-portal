@@ -1,0 +1,47 @@
+
+{% extends 'workshops/base.html' %}
+
+{% block title %}My Profile | Campus Connect{% endblock %}
+
+{% block content %}
+
+<div class="hero">
+    <h1>My Profile 👤</h1>
+    <p>Manage your account and personalize your campus experience.</p>
+</div>
+
+<div class="card" style="max-width:650px;margin:30px auto;text-align:center;">
+
+    <h2>Account Information</h2>
+
+    {% if profile.profile_image %}
+        <img src="{{ profile.profile_image.url }}"
+             alt="Profile Picture"
+             style="width:130px;height:130px;border-radius:50%;object-fit:cover;border:5px solid #E69B65;margin:20px;">
+    {% endif %}
+
+    <h2>{{ request.user.username }}</h2>
+
+    <p>{{ request.user.email }}</p>
+
+    <hr style="margin:25px 0;border:0;border-top:1px solid #ddd;">
+
+    <h3>Update Profile Picture</h3>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn">
+            Save Changes
+        </button>
+    </form>
+
+    <a href="{% url 'workshop_list' %}" class="btn">
+        Back to Home
+    </a>
+
+</div>
+
+{% endblock %}

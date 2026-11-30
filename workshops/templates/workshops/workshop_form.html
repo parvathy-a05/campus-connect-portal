@@ -1,0 +1,36 @@
+
+{% extends 'workshops/base.html' %}
+
+{% block title %}Add Workshop | Campus Connect{% endblock %}
+
+{% block content %}
+
+<div class="hero">
+    <h1>Create a Workshop</h1>
+    <p>Share your knowledge, organize an event and inspire the campus community.</p>
+</div>
+
+<div class="card" style="max-width:750px; margin:30px auto;">
+
+    <h2>Workshop Details</h2>
+    <p>Fill in the information below to create your workshop.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn">
+            Save Workshop
+        </button>
+
+        <a href="{% url 'workshop_list' %}" class="btn"
+           style="background:#777;">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}
