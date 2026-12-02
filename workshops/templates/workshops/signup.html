@@ -18,7 +18,23 @@
     <form method="POST">
         {% csrf_token %}
 
-        {{ form.as_p }}
+        {% if form.errors %}
+            <div style="background:#ffe5e5;color:#a00000;padding:15px;border-radius:8px;margin-bottom:15px;">
+                <strong>Please correct the following errors:</strong>
+                {{ form.errors }}
+            </div>
+        {% endif %}
+
+        {% for field in form %}
+            <div style="margin-bottom:15px;">
+                <label>{{ field.label }}</label>
+                {{ field }}
+
+                {% for error in field.errors %}
+                    <p style="color:red;">{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endfor %}
 
         <button type="submit" class="btn">
             Create Account →
